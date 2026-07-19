@@ -206,7 +206,24 @@ html, body {
 }
 
 .achievements-list li {
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.achievements-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.achievements-list a:hover {
+  text-decoration: underline;
+  text-decoration-color: rgba(58, 57, 64, 0.4);
+}
+
+.achievement-note {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.65;
+  font-style: italic;
 }
 
 .achievement-date {
