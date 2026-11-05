@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daniel Stovell</title>
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <link rel="icon" href="favicon.png" type="image/png">
-  
+
   <!-- Vercel Web Analytics -->
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 
@@ -33,121 +35,171 @@
   </script>
 </head>
 <body>
-  <div class="header-section hero">
-    <div class="hero-left">
-      <img src="images/Profile_Picture.jpg" alt="Profile picture" class="pfp">
+  <div class="page">
 
-      <div class="text-block">
-        <div class="name">Daniel Stovell</div>
-        <div class="subtitle">
-          17 · Student · Bangkok, Thailand
-        </div>
-      </div>
-    </div>
+    <header class="hero card">
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+      </button>
 
-    <div class="hero-right">
-      <a href="mailto:danielnstovell@gmail.com" aria-label="Email">
-        <i class="fas fa-envelope"></i>
-      </a>
-      <a href="https://github.com/DanielNStovell" target="_blank" aria-label="GitHub">
-        <i class="fab fa-github"></i>
-      </a>
-      <a href="https://www.linkedin.com/in/daniel-stovell-76b6a2295/" target="_blank" aria-label="LinkedIn">
-        <i class="fab fa-linkedin-in"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-nav">
-      <div class="nav-inner">
-        <button class="nav-item active" data-tab="about">About</button>
-        <button class="nav-item" data-tab="achievements">Achievements</button>
-
-        <span class="nav-underline"></span>
-      </div>
-    </div>
-
-    <div class="tab-content">
-
-      <div class="tab-panel active" id="about">
-        <h2>About Me</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p>Hi! I'm Daniel, a 17-year-old student currently studying International A-Levels. I have a strong interest in computational physics and mathematics.</p>
-            <p>Over the past three years I've competed in international olympiads and coding competitions, built a mobile app and research paper for the BPhO Computational Challenge (earning Gold in 2025), and placed 4th globally in Codyssi.</p>
-            <h3>Current A-levels:</h3>
-            <ul>
-              <li>Maths</li>
-              <li>Further Maths</li>
-              <li>Computer Science</li>
-              <li>Physics</li>
-              <li>EPQ</li>
-            </ul>
-          </div>
-          <div class="about-image">
-            <img src="images/about.png" alt="about">
-            <figcaption>Fig 1.0: Gaussian distribution</figcaption>
-          </div>
+      <div class="hero-top">
+        <img src="images/Profile_Picture.jpg" alt="Daniel Stovell" class="pfp">
+        <div>
+          <h1 class="name">Daniel Stovell</h1>
+          <div class="meta">17 · Student · Bangkok, Thailand</div>
         </div>
       </div>
 
+      <p class="tagline">I combine physics and maths to build simulations, and compete in coding and science olympiads.</p>
 
-      <div class="tab-panel" id="achievements">
-        <h2>Achievements</h2>
- 
-        <ul class="achievements-list">
-          <li>
-            <strong>4th Globally · Top 0.45%</strong> - <a href="https://www.codyssi.com/about_page" target="_blank" rel="noopener noreferrer">Codyssi 2025</a> (4 / ~900)
-            <span class="achievement-note">International coding olympiad</span>
-            <span class="achievement-date">Mar 2025</span>
-          </li>
-          <li>
-            <strong>Gold</strong> - <a href="https://www.bpho.org.uk/bpho/computational-challenge/" target="_blank" rel="noopener noreferrer">BPhO Computational Challenge 2025</a>
-            <span class="achievement-note">Physics olympiad programming round</span>
-            <span class="achievement-date">Oct 2025</span>
-          </li>
-          <li>
-            <strong>Gold &amp; Best in School</strong> - <a href="https://ukmt.org.uk/intermediate-challenges/intermediate-mathematical-challenge-awards" target="_blank" rel="noopener noreferrer">UKMT IMC 2025</a>
-            <span class="achievement-note">UK maths challenge for years 9-11</span>
-            <span class="achievement-date">Jan 2025</span>
-          </li>
-          <li>
-            <strong>Gold</strong> - Bebras Thailand 2025 (Senior High School)
-            <span class="achievement-note">Computational thinking competition</span>
-            <span class="achievement-date">Nov 2025</span>
-          </li>
-          <li>
-            <strong>Silver</strong> - UKMT SMC 2025
-            <span class="achievement-note">UK maths challenge for years 12-13</span>
-            <span class="achievement-date">Nov 2025</span>
-          </li>
-          <li>
-            <strong>Distinction · Top 2.5%</strong> - Perse Coding Competition Round 1 (129 / 5650)
-            <span class="achievement-note">UK schools coding competition</span>
-            <span class="achievement-date">Feb 2025</span>
-          </li>
-          <li>
-            <strong>Silver</strong> - BPhO Computational Challenge 2024
-            <span class="achievement-note">Physics olympiad programming round</span>
-            <span class="achievement-date">Oct 2024</span>
-          </li>
-          <li>
-            <strong>60th Globally · Top 3%</strong> - Coding Quest 2024 (60 / 2083)
-            <span class="achievement-note">International coding competition</span>
-            <span class="achievement-date">Mar 2024</span>
-          </li>
-        </ul>
+      <nav class="links" aria-label="Contact">
+        <a class="link-pill" href="mailto:danielnstovell@gmail.com">
+          <i class="fas fa-envelope"></i>Email
+        </a>
+        <a class="link-pill" href="https://github.com/DanielNStovell" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i>GitHub
+        </a>
+        <a class="link-pill" href="https://www.linkedin.com/in/daniel-stovell-76b6a2295/" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>LinkedIn
+        </a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <div class="section-nav">
+        <div class="nav-inner" role="tablist">
+          <button class="nav-item active" data-tab="about" role="tab">About</button>
+          <button class="nav-item" data-tab="achievements" role="tab">Achievements</button>
+
+          <span class="nav-underline"></span>
+        </div>
       </div>
-    </div>
+
+      <div class="tab-content">
+
+        <section class="tab-panel active" id="about" role="tabpanel">
+          <h2>About Me</h2>
+          <div class="about-content">
+            <div class="about-text">
+              <p>Hi! I'm Daniel, a 17-year-old student currently studying International A-Levels. I have a strong interest in computational physics and mathematics.</p>
+              <p>Over the past three years I've competed in international olympiads and coding competitions, built a mobile app and research paper for the BPhO Computational Challenge (earning Gold in 2025), and placed 4th globally in Codyssi.</p>
+
+              <h3>Current A-levels</h3>
+              <ul class="chips">
+                <li>Maths</li>
+                <li>Further Maths</li>
+                <li>Computer Science</li>
+                <li>Physics</li>
+                <li>EPQ</li>
+              </ul>
+            </div>
+
+            <figure class="figure">
+              <div class="formula" data-tex="f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}">f(x) = 1/(σ√(2π)) · e^(−(x−μ)²/2σ²)</div>
+              <figcaption>Fig 1.0 — Gaussian distribution</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="achievements" role="tabpanel">
+          <h2>Achievements</h2>
+
+          <ol class="achievements">
+            <li class="ach" data-medal="gold">
+              <span class="ach-date">Mar 2025</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">4th Globally</span>
+                  <span class="ach-comp"><a href="https://www.codyssi.com/about_page" target="_blank" rel="noopener noreferrer">Codyssi 2025</a></span>
+                  <span class="ach-stat">4 / ~900 · top 0.45%</span>
+                </div>
+                <div class="ach-note">International coding olympiad</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="gold">
+              <span class="ach-date">Oct 2025</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">Gold</span>
+                  <span class="ach-comp"><a href="https://www.bpho.org.uk/bpho/computational-challenge/" target="_blank" rel="noopener noreferrer">BPhO Computational Challenge 2025</a></span>
+                </div>
+                <div class="ach-note">Physics olympiad programming round</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="gold">
+              <span class="ach-date">Jan 2025</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">Gold &amp; Best in School</span>
+                  <span class="ach-comp"><a href="https://ukmt.org.uk/intermediate-challenges/intermediate-mathematical-challenge-awards" target="_blank" rel="noopener noreferrer">UKMT IMC 2025</a></span>
+                </div>
+                <div class="ach-note">UK maths challenge for years 9–11</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="gold">
+              <span class="ach-date">Nov 2025</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">Gold</span>
+                  <span class="ach-comp">Bebras Thailand 2025</span>
+                </div>
+                <div class="ach-note">Computational thinking competition · Senior High School</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="silver">
+              <span class="ach-date">Nov 2025</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">Silver</span>
+                  <span class="ach-comp">UKMT SMC 2025</span>
+                </div>
+                <div class="ach-note">UK maths challenge for years 12–13</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="merit">
+              <span class="ach-date">Feb 2025</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">Distinction</span>
+                  <span class="ach-comp">Perse Coding Competition Round 1</span>
+                  <span class="ach-stat">129 / 5650 · top 2.5%</span>
+                </div>
+                <div class="ach-note">UK schools coding competition</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="silver">
+              <span class="ach-date">Oct 2024</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">Silver</span>
+                  <span class="ach-comp">BPhO Computational Challenge 2024</span>
+                </div>
+                <div class="ach-note">Physics olympiad programming round</div>
+              </div>
+            </li>
+            <li class="ach" data-medal="merit">
+              <span class="ach-date">Mar 2024</span>
+              <div>
+                <div class="ach-title">
+                  <span class="ach-result">60th Globally</span>
+                  <span class="ach-comp">Coding Quest 2024</span>
+                  <span class="ach-stat">60 / 2083 · top 3%</span>
+                </div>
+                <div class="ach-note">International coding competition</div>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Daniel Stovell</span>
+      <span>V2.0 · Last updated: Nov 2026</span>
+    </footer>
   </div>
 
-  <div class="last-updated">
-    V1.4 · Last updated: July 2026
-  </div>
-
-  <canvas id="main-canvas"></canvas>
-
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
   <script src="particles.js"></script>
   <script src="nav.js"></script>
