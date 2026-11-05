@@ -29,8 +29,6 @@ function setup() {
   pixelDensity(Math.min(2, window.devicePixelRatio || 1));
 
   readParticleColour();
-  window.addEventListener("themechange", readParticleColour);
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readParticleColour);
 
   for (let i = 0; i < particleCount(); i++) {
     particles.push(new Particle());

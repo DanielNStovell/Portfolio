@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
   setupTabs();
-  setupThemeToggle();
   renderInlineMaths();
 });
 
@@ -45,24 +44,6 @@ function setupTabs() {
   const refresh = () => moveUnderline(document.querySelector(".nav-item.active"));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   window.addEventListener("resize", refresh);
-}
-
-function currentTheme() {
-  const set = document.documentElement.dataset.theme;
-  if (set) return set;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function setupThemeToggle() {
-  const toggle = document.querySelector(".theme-toggle");
-  if (!toggle) return;
-
-  toggle.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    window.dispatchEvent(new Event("themechange"));
-  });
 }
 
 function renderInlineMaths() {
