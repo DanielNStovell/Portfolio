@@ -125,7 +125,7 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   .finding figure { margin: 0; border: 0; }
 }
 /* Shorter laptop screens: a tighter profile, so it still fits */
-@media (min-width: 1000px) and (max-height: 759px) {
+@media (min-width: 1000px) and (max-height: 879px) {
   .page { --top: 20px; }
   .profile { --pad: 24px; }
   .who img { width: 72px; height: 72px; }
@@ -137,6 +137,15 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   .profile .about { margin-top: 18px; padding-top: 16px; }
   .profile h2 { font-size: 26px; }
   .profile .about p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+}
+/* Shortest laptop screens: photo beside the name */
+@media (min-width: 1000px) and (max-height: 759px) {
+  .who { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 14px; }
+  .who > div { display: contents; }
+  .who img { width: 64px; height: 64px; }
+  .who hgroup { margin-top: 0; }
+  h1 { font-size: 44px; }
+  .contact { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) and (min-height: 640px) {
   .profile { position: sticky; top: var(--top); }   /* same as the page padding, so it never moves */
