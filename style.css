@@ -100,14 +100,15 @@ li small { display: block; font-size: 15px; line-height: 1.45; color: var(--soft
 time { font-size: 15px; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 footer time { font-size: inherit; }
-footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--soft); }
 
 .profile .about { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
 
 /* Landscape: profile stays put on the left, work scrolls on the right */
 @media (min-width: 1000px) {
   .page { --top: 32px; max-width: 1320px; padding: var(--top) 32px 16px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 24px; align-items: start; }
-  .profile { --pad: 30px; grid-row: 1 / span 2; margin-bottom: 0; }
+  .profile { --pad: 30px; margin-bottom: 0; }
+  footer { margin-top: 12px; font-size: 13px; }
   .who { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 14px; }
   .who > div { display: contents; }
   .who img { width: 72px; height: 72px; }
@@ -121,7 +122,6 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   .profile .about { margin-top: 24px; padding-top: 22px; }
   .profile h2 { font-size: 30px; }
   .profile .about p { margin-top: 10px; font-size: 15px; line-height: 1.55; }
-  footer { grid-column: 2; }
 }
 @media (min-width: 1200px) {
   .finding { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 36px; align-items: center; margin-top: 32px; border-top: 1px solid var(--line); }
@@ -132,15 +132,22 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   .page { --top: 20px; }
   .profile { --pad: 24px; }
   .contact { margin-top: 14px; }
+  footer { margin-top: 6px; padding: 4px 12px; font-size: 12px; }
   .proof { margin-top: 18px; padding-top: 14px; row-gap: 4px; }
   .profile .about { margin-top: 18px; padding-top: 16px; }
   .profile h2 { font-size: 26px; }
   .profile .about p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
 }
-@media (min-width: 1000px) and (min-height: 640px) {
-  .profile { position: sticky; top: var(--top); }   /* same as the page padding, so it never moves */
+@media (min-width: 1000px) and (min-height: 650px) {
+  .side { position: sticky; top: var(--top); }   /* same as the page padding, so it never moves */
 }
 
+/* One column: the last updated card goes to the end of the page */
+@media (max-width: 999px) {
+  .page { display: flex; flex-direction: column; }
+  .side { display: contents; }
+  footer { order: 1; }
+}
 @media (max-width: 640px) {
   .cosmic { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   :root { --pad: 22px; }
