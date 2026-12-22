@@ -60,7 +60,7 @@ h1 { font-size: clamp(44px, 8vw, 72px); line-height: .98; letter-spacing: -.025e
 
 /* About */
 h2 { font-size: 36px; line-height: 1.1; letter-spacing: -.02em; }
-.about p, .study p { margin: 16px 0 0; max-width: 64ch; }
+.about p, .study p { margin: 16px 0 0; max-width: 64ch; text-wrap: pretty; }
 figure { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
 figcaption { font-weight: 600; }
 figcaption small { display: block; font-weight: 400; font-size: 15px; color: var(--soft); }
@@ -108,9 +108,12 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
 @media (min-width: 1000px) {
   .page { --top: 32px; max-width: 1320px; padding: var(--top) 32px 16px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 24px; align-items: start; }
   .profile { --pad: 30px; grid-row: 1 / span 2; margin-bottom: 0; }
-  .who { display: block; }
-  .who hgroup { margin-top: 16px; }
-  h1 { font-size: 54px; }
+  .who { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 14px; }
+  .who > div { display: contents; }
+  .who img { width: 72px; height: 72px; }
+  .who p { margin-top: 4px; font-size: 15px; letter-spacing: -.02em; white-space: nowrap; }
+  .contact { grid-column: 1 / -1; margin-top: 20px; }
+  h1 { font-size: 48px; }
   .contact a { min-height: 38px; padding: 0 12px; gap: 7px; font-size: 14px; }
   .proof { margin-top: 24px; padding-top: 20px; gap: 8px 12px; }
   .proof dt { font-size: 23px; }
@@ -125,27 +128,14 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   .finding figure { margin: 0; border: 0; }
 }
 /* Shorter laptop screens: a tighter profile, so it still fits */
-@media (min-width: 1000px) and (max-height: 879px) {
+@media (min-width: 1000px) and (max-height: 799px) {
   .page { --top: 20px; }
   .profile { --pad: 24px; }
-  .who img { width: 72px; height: 72px; }
-  .who hgroup { margin-top: 10px; }
-  h1 { font-size: 48px; }
-  .who p { margin-top: 4px; font-size: 15px; }
-  .contact { margin-top: 12px; }
+  .contact { margin-top: 14px; }
   .proof { margin-top: 18px; padding-top: 14px; row-gap: 4px; }
   .profile .about { margin-top: 18px; padding-top: 16px; }
   .profile h2 { font-size: 26px; }
   .profile .about p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
-}
-/* Shortest laptop screens: photo beside the name */
-@media (min-width: 1000px) and (max-height: 759px) {
-  .who { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 14px; }
-  .who > div { display: contents; }
-  .who img { width: 64px; height: 64px; }
-  .who hgroup { margin-top: 0; }
-  h1 { font-size: 44px; }
-  .contact { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) and (min-height: 640px) {
   .profile { position: sticky; top: var(--top); }   /* same as the page padding, so it never moves */
