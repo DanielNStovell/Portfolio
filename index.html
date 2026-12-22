@@ -58,11 +58,15 @@
         </nav>
       </div>
     </div>
+    <dl class="proof">
+      <dt>5th in Thailand</dt><dd>Bebras 2026 final</dd>
+      <dt>4th of ~900</dt><dd>Codyssi 2025, worldwide</dd>
+      <dt>900+ upvotes</dt><dd>Cosmic web on r/Physics</dd>
+    </dl>
     <section class="about">
       <h2>About me</h2>
-      <p>Hi! I'm Daniel. I combine physics and maths to build simulations, and compete in coding and science olympiads. I want to go into quant research because it brings together what I enjoy most: probability, statistics and simulation.</p>
-      <p>Over the past three years I've built a mobile app and research paper for the BPhO Computational Challenge (earning Gold in 2025), and placed 4th globally in Codyssi.</p>
-      <p>I'm currently studying International A-Levels in Maths, Further Maths, Computer Science and Physics.</p>
+      <p>Hi! I'm Daniel. When I see something cool, I want to build it myself, usually from scratch. So far that's meant simulating gravity and the cosmic web.</p>
+      <p>I'm studying Maths, Further Maths, Computer Science and Physics at International A-Level.</p>
     </section>
   </header>
 
@@ -105,7 +109,8 @@
       </div>
       <div>
         <h2>Cosmic web simulation</h2>
-        <p>I built a 2D simulation of the cosmic web from scratch in Python. It uses the Zel'dovich approximation to show how tiny density differences in the early universe grow into filaments and voids, with an FFT-based Poisson solver working out how everything moves.</p>
+        <p>I saw a video of someone simulating their own cosmic web and thought it was cool, so I built one myself.</p>
+        <p>It's a 2D simulation, written from scratch in Python. It uses the Zel'dovich approximation to show how tiny density differences in the early universe grow into filaments and voids, with an FFT-based Poisson solver working out how everything moves.</p>
         <p>I shared it <a href="https://www.reddit.com/r/Physics/comments/1w8t2gu/my_attempt_at_simulating_the_cosmic_web/" target="_blank" rel="noopener noreferrer">on r/Physics</a>, where it got over 900 upvotes and led to technical discussions with researchers in the field, including someone who wrote their thesis on it.</p>
         <p class="note">D is the growth factor: the higher it is, the more structure has formed. Click a stage to see it, or <a href="images/cosmic-web-original.webp" target="_blank" rel="noopener">open the original in colour</a>.</p>
       </div>
@@ -129,8 +134,8 @@
       <button class="pill" id="all" type="button" hidden>Show all 11</button>
 
       <figure>
-        <figcaption>Competition ranks
-          <small>My competition ranks as z-scores on a normal distribution. Bebras Thailand is based on last year's entry of about 20,000.</small>
+        <figcaption>My best competition ranks
+          <small>Shown as z-scores on a normal distribution. Bebras Thailand is based on last year's entry of about 20,000.</small>
         </figcaption>
         <svg id="curve" role="img" aria-label="Normal curve with four results in the right tail: Coding Quest 2024, 60th of 2083; Perse Coding Competition 2025, 129th of 5650; Codyssi 2025, 4th of about 900; Bebras Thailand 2026, 5th of about 20,000."></svg>
       </figure>

@@ -53,6 +53,11 @@ h1 { font-size: clamp(44px, 8vw, 72px); line-height: .98; letter-spacing: -.025e
 .contact i, .pill i { font-size: 17px; }
 .contact a:hover, .pill:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+/* Best results, always in view */
+.proof { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; align-items: baseline; margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.proof dt { font: 400 25px/1.2 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
+.proof dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--soft); }
+
 /* About */
 h2 { font-size: 36px; line-height: 1.1; letter-spacing: -.02em; }
 .about p, .study p { margin: 16px 0 0; max-width: 64ch; }
@@ -74,7 +79,7 @@ figcaption small { display: block; font-weight: 400; font-size: 15px; color: var
 .study .paper { margin-top: 24px; }
 
 /* Cosmic web */
-.cosmic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.cosmic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 .cosmic p { margin: 14px 0 0; }
 .cosmic .note { font-size: 15px; color: var(--soft); }
 .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
@@ -107,6 +112,9 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   .who hgroup { margin-top: 16px; }
   h1 { font-size: 54px; }
   .contact a { min-height: 38px; padding: 0 12px; gap: 7px; font-size: 14px; }
+  .proof { margin-top: 24px; padding-top: 20px; gap: 8px 12px; }
+  .proof dt { font-size: 23px; }
+  .proof dd { font-size: 14px; }
   .profile .about { margin-top: 24px; padding-top: 22px; }
   .profile h2 { font-size: 30px; }
   .profile .about p { margin-top: 10px; font-size: 15px; line-height: 1.55; }
@@ -125,6 +133,7 @@ footer { width: fit-content; padding: 6px 14px; border-radius: 8px; background: 
   h1 { font-size: 48px; }
   .who p { margin-top: 4px; font-size: 15px; }
   .contact { margin-top: 12px; }
+  .proof { margin-top: 18px; padding-top: 14px; row-gap: 4px; }
   .profile .about { margin-top: 18px; padding-top: 16px; }
   .profile h2 { font-size: 26px; }
   .profile .about p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
